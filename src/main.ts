@@ -77,16 +77,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const processBtn = document.getElementById('action-process') as HTMLButtonElement;
   const clearBtn = document.getElementById('action-clear') as HTMLButtonElement;
   const copyBtn = document.getElementById('action-copy') as HTMLButtonElement;
-  const modeSelect = document.getElementById('mode-select') as HTMLSelectElement;
+  const modeSelect = document.getElementById('mode-select') as HTMLSelectElement | null;
 
-  if (!input || !processBtn || !clearBtn || !copyBtn || !modeSelect) {
+  if (!input || !processBtn || !clearBtn || !copyBtn) {
     console.error('Required DOM elements not found');
     return;
   }
 
   processBtn.addEventListener('click', () => {
     const expression = input.value.trim();
-    const mode = getModeFromSelector(modeSelect.value);
+    const mode = modeSelect ? getModeFromSelector(modeSelect.value) : 'linux';
     
     if (!expression) {
       showToast('Please enter a cron expression');
@@ -102,10 +102,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  if (modeSelect) {
+    modeSelect.addEventListener('change', () => {
+      if (input.value.trim()) {
+        processBtn.click();
+      }
+    });
+  }
+
   clearBtn.addEventListener('click', () => {
     input.value = '';
     const output = document.getElementById('output-region');
-    if (output) output.innerHTML = '<p class="placeholder">Enter a cron expression and click Explain Cron</p>';
+    if (output) output.innerHTML = '<div class="output-placeholder">Output results will appear here in real-time.</div>';
     showToast('Cleared');
   });
 
@@ -114,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!output) return;
     
     const text = output.textContent || '';
-    if (!text.trim() || text.includes('Enter a cron expression')) {
+    if (!text.trim() || text.includes('Enter a cron expression') || text.includes('Output results will appear here')) {
       showToast('Nothing to copy');
       return;
     }
@@ -168,3 +176,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // ignore
   }
 });
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+

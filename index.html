@@ -83,7 +83,7 @@
               <polyline points="8 6 2 12 8 18"/>
             </svg>
           </span>
-          <span class="brand-main">Cron<strong>Expression Explainer</strong></span>
+          <span class="brand-main">Cron <strong>Expression Explainer</strong></span>
           <span class="sovereign-status-badge" title="No registration or cloud backend required">Sovereign</span>
         </div>
         <small class="brand-signature">powered by OTHRYS</small>
@@ -119,6 +119,11 @@
       <div class="workspace-body">
         <textarea id="app-input" class="app-textarea" placeholder="0 12 * * 1-5" rows="8" aria-label="Primary input"></textarea>
         <div class="workspace-actions">
+          <select id="mode-select" class="btn btn-secondary" aria-label="Cron Dialect / Mode" style="cursor:pointer;">
+            <option value="linux">Standard / Linux (5-field)</option>
+            <option value="github">GitHub Actions (5-field)</option>
+            <option value="aws">AWS (5-field, 1–7 DOW)</option>
+          </select>
           <button id="action-process" class="btn btn-primary" type="button">Explain Cron</button>
           <button id="action-clear" class="btn btn-secondary" type="button">Clear</button>
           <button id="action-copy" class="btn btn-secondary" type="button">Copy Output</button>
@@ -272,7 +277,7 @@
 <script src="/fleet-spotlight.js" defer></script>
 
 <!-- OTHRYS Contextual Next Tool Recommendation -->
-<div class="othrys-next-recommendation" style="margin:28px auto;max-width:760px;padding:12px 18px;background:#1e293b;border:1px solid rgba(255,255,255,0.12);border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;">
+<div class="othrys-next-recommendation" style="margin:28px auto;max-width:760px;padding:12px 18px;background:#1e293b;border:1px solid rgba(255,255,255,0.12);border-radius:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;">
   <div style="display:flex;align-items:center;gap:10px;">
     <span style="font-weight:700;color:#38bdf8;text-transform:uppercase;font-size:11px;letter-spacing:0.5px;">Recommended Next Step:</span>
     <span style="color:#cbd5e1;">Convert cron run timestamps to epoch seconds and localized dates</span>
@@ -282,13 +287,6 @@
   </a>
 </div>
 
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function() {
-    navigator.serviceWorker.register('/sw.js').catch(function() {});
-  });
-}
-</script>
   <script src="/ping.js" defer></script>
 </body>
 </html>
